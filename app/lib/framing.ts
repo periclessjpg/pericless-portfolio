@@ -16,3 +16,9 @@ export function framingStyle(position?: string, positionMobile?: string): CSSPro
   const desktop = position ?? "50% 50%";
   return { "--pos": desktop, "--pos-m": positionMobile ?? desktop } as CSSProperties;
 }
+
+/**
+ * Point de départ d'un zoom animé (travelling du hero) : le même que le cadrage, pour que
+ * la zone choisie reste visible pendant le zoom. À utiliser avec les variables de framingStyle().
+ */
+export const framingOriginClass = "[transform-origin:var(--pos-m)] md:[transform-origin:var(--pos)]";

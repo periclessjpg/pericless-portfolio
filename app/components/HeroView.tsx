@@ -3,7 +3,7 @@
 import { motion, useReducedMotion, useScroll, useTransform, type TargetAndTransition } from "motion/react";
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { framingClass, framingStyle } from "../lib/framing";
+import { framingClass, framingOriginClass, framingStyle } from "../lib/framing";
 import { heroCssVars, heroPhoneSettings, type HeroSettings } from "../lib/hero-settings";
 import BlurText from "./BlurText";
 import { easeOut } from "./motion/easing";
@@ -102,9 +102,11 @@ function HeroSlideshow({
             aria-hidden={active ? undefined : true}
           >
             <div
-              className="absolute inset-0 will-change-transform"
+              // Le zoom part de la zone cadrée ("Adjust framing"), qui reste ainsi visible.
+              className={`absolute inset-0 will-change-transform ${framingOriginClass}`}
               style={
                 {
+                  ...framingStyle(slide.position, slide.positionMobile),
                   // Sens du glissement alterné d'une image à l'autre.
                   "--slide-dir": i % 2 === 0 ? 1 : -1,
                   // Le travelling dure tout l'affichage, fondu de sortie compris.
@@ -221,7 +223,11 @@ export default function HeroView({
                 {/* Travelling lent automatique (style écran de chargement GTA V) : l'image glisse et
                 zoome très lentement, puis repart dans l'autre sens. Réglages "Slow camera move" et
                 "Camera move duration" ; désactivé si le visiteur a demandé moins d'animations. */}
-                <div className="absolute inset-0 will-change-transform motion-safe:animate-[hero-travel_var(--hero-travel-duration)_ease-in-out_infinite_alternate]">
+                <div
+                  // Le zoom part de la zone cadrée ("Adjust framing"), qui reste ainsi visible.
+                  className={`absolute inset-0 will-change-transform ${framingOriginClass} motion-safe:animate-[hero-travel_var(--hero-travel-duration)_ease-in-out_infinite_alternate]`}
+                  style={framingStyle(image.position, image.positionMobile)}
+                >
                   <Image
                     data-ambient
                     src={image.src}
