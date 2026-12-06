@@ -24,5 +24,7 @@
   "travelDuration": 30,
   "slides": [],
   "slideDuration": 8,
-  "mobile": {}
+  "mobile": {
+    "height": 50
+  }
 }
