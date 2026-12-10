@@ -47,8 +47,8 @@ export default function ProjectBannerList({ items, preloadFirst = false }: Props
 
   return (
     <LightboxProvider items={lightboxItems}>
-      {/* Deux images par ligne sur ordinateur (une sur mobile), qui prennent ensemble toute la largeur. */}
-      <StaggerList className="group/list grid grid-cols-1 gap-2 md:grid-cols-2">
+      {/* Deux images par ligne (ordinateur et mobile), qui prennent ensemble toute la largeur. */}
+      <StaggerList className="group/list grid grid-cols-2 gap-1 sm:gap-2">
         {items.map((item, index) => {
           // La bande s'estompe quand une autre bande est survolée ou sélectionnée.
           const rowClass = `group/row relative block aspect-[4/3] overflow-hidden bg-neutral-900 transition-opacity duration-500 ${ease} group-hover/list:opacity-40 hover:opacity-100! group-has-[:focus-visible]/list:opacity-40 focus-visible:opacity-100!`;
@@ -60,7 +60,7 @@ export default function ProjectBannerList({ items, preloadFirst = false }: Props
                 src={item.image.src}
                 alt={item.image.alt}
                 fill
-                sizes="(min-width: 1536px) 704px, (min-width: 768px) 50vw, 100vw"
+                sizes="(min-width: 1536px) 704px, 50vw"
                 preload={preloadFirst && index === 0}
                 style={framingStyle(item.position, item.positionMobile)}
                 className={`${framingClass} object-cover transition-transform duration-700 ${ease} group-hover/row:scale-[1.03] group-focus-visible/row:scale-[1.03] motion-reduce:scale-100!`}
@@ -74,12 +74,16 @@ export default function ProjectBannerList({ items, preloadFirst = false }: Props
 
               {/* Titre et type, par-dessus l'image */}
               <div
-                className={`absolute inset-x-0 bottom-0 p-5 transition-transform duration-500 ${ease} sm:p-8 group-hover/row:translate-x-2.5 group-focus-visible/row:translate-x-2.5 motion-reduce:translate-none!`}
+                className={`absolute inset-x-0 bottom-0 p-3 transition-transform duration-500 ${ease} sm:p-5 md:p-8 group-hover/row:translate-x-2.5 group-focus-visible/row:translate-x-2.5 motion-reduce:translate-none!`}
               >
-                <BlurText as="h2" className={`${titleMedium} text-neutral-100`}>
+                {/* Mobile : titre plus petit, les images étant deux fois plus étroites. */}
+                <BlurText
+                  as="h2"
+                  className={`${titleMedium} text-neutral-100 max-sm:text-[length:calc(0.7rem*var(--type-heading-scale,1))] max-sm:tracking-[0.12em]`}
+                >
                   {item.title}
                 </BlurText>
-                <p className="mt-2 text-xs uppercase tracking-[0.2em] text-neutral-400 sm:text-sm sm:tracking-[0.3em]">
+                <p className="mt-1 text-[0.55rem] uppercase tracking-[0.15em] text-neutral-400 sm:mt-2 sm:text-xs sm:tracking-[0.2em] md:text-sm md:tracking-[0.3em]">
                   {item.kind}
                 </p>
               </div>

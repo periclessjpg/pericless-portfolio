@@ -5,15 +5,16 @@
 
 import type { MetadataRoute } from "next";
 import { getAboutArtworks, getGallery, getHero, getHomeArtworks, type Artwork, type GalleryCategory } from "./lib/artworks";
+import { KEY_ARTS_SLUG } from "./lib/artwork-names";
 import { LOCALES, localizeHref } from "./lib/i18n";
 import { absoluteUrl } from "./lib/site-url";
 
 type Page = { path: string; images: Artwork[]; priority: number };
 
-/** Images d'une sous-page de galerie ("all" ou un filtre). */
+/** Images d'une sous-page de galerie ("key-arts" ou un filtre). */
 function sectionImages(category: GalleryCategory, slug: string): Artwork[] {
   const gallery = getGallery(category);
-  if (slug === "all") return gallery.all;
+  if (slug === KEY_ARTS_SLUG) return gallery.unfiltered;
   return gallery.filters.find((filter) => filter.slug === slug)?.artworks ?? [];
 }
 
@@ -22,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages: Page[] = [
     { path: "/", images: [...(hero.image ? [hero.image] : []), ...getHomeArtworks()], priority: 1 },
     { path: "/concept-art", images: [], priority: 0.9 },
-    ...["all", ...getGallery("concept-art").filters.map((filter) => filter.slug)].map((slug) => ({
+    ...[KEY_ARTS_SLUG, ...getGallery("concept-art").filters.map((filter) => filter.slug)].map((slug) => ({
       path: `/concept-art/${slug}`,
       images: sectionImages("concept-art", slug),
       priority: 0.8,

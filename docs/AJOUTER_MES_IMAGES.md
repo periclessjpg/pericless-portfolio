@@ -16,7 +16,7 @@ public/artworks/
 ├── concept-art/              → page Concept Art
 │   ├── character-design/     → carte et filtre « Character Design »
 │   ├── environments/         → carte et filtre « Environments »
-│   └── all/                  → images visibles seulement dans « All »
+│   └── all/                  → images de la carte « Key Arts »
 ├── illustration/             → page Illustration
 │   └── all/                  → tes illustrations
 ├── hero/                     → images de fond du haut de l'accueil + settings.json (réglages)
@@ -25,8 +25,8 @@ public/artworks/
 ```
 
 - **Chaque sous-dossier de `concept-art/` ou `illustration/` devient un filtre** (une carte sur la page). Crée un dossier `props/` : une carte « Props » apparaît.
-- **« All » est toujours la première carte** et montre toutes les images de la catégorie.
-- Une image dans `character-design/` apparaît dans « Character Design » **et** dans « All ». Une image dans `all/` (ou posée directement dans `concept-art/`) apparaît **seulement** dans « All ».
+- **« Key Arts » est toujours la première carte** (adresse `/concept-art/key-arts`) et montre **seulement** les images du dossier `all/` (ou posées directement dans `concept-art/`).
+- Une image dans `character-design/` apparaît seulement dans « Character Design ».
 - Dans `illustration/`, tant qu'il n'y a que `all/`, la page affiche directement la liste. Dès que tu crées un sous-dossier, les cartes apparaissent.
 - Un dossier vide affiche simplement « Coming soon ».
 - Chaque dossier contient un `LISEZ-MOI.txt` : il est ignoré par le site, tu peux le laisser.
@@ -44,7 +44,7 @@ public/artworks/
 5. Un aperçu apparaît pour chaque image, avec les mêmes effets que sur le site. Tu peux :
    - donner un **titre** (facultatif) ; sinon il est déduit du nom du fichier ;
    - retirer une image de la file avec **×** ;
-   - choisir le filtre de destination dans **« Destination »** (par défaut : celui de la page où tu es ; « All » = dossier `all/`) ;
+   - choisir le filtre de destination dans **« Destination »** (par défaut : celui de la page où tu es ; « Key Arts » = dossier `all/`) ;
    - créer un nouveau filtre avec **« New filter »**.
 6. Clique sur **« Upload »**. Une barre de progression avance pour chaque image, puis la page se met à jour avec les vraies images.
 
@@ -106,7 +106,7 @@ Ce que fait l'envoi automatiquement :
 }
 ```
 
-Seules les adresses internes au site sont acceptées (elles commencent par `/`, en minuscules : `/concept-art/all`, `/about`, `/contact`…). Une petite flèche « → » apparaît alors à côté du titre. Le lien suit l'image si tu la réordonnes.
+Seules les adresses internes au site sont acceptées (elles commencent par `/`, en minuscules : `/concept-art/key-arts`, `/about`, `/contact`…). Une petite flèche « → » apparaît alors à côté du titre. Le lien suit l'image si tu la réordonnes.
 
 **About** : nomme ton portrait `portrait.jpg` (ou `.webp`, `.png`…, et aussi `01-portrait.jpg`). Sans fichier « portrait », la première image sert de portrait. Les autres images s'affichent dans une grille en dessous.
 
@@ -117,7 +117,7 @@ Seules les adresses internes au site sont acceptées (elles commencent par `/`, 
 Sur la page Concept Art (et Illustration, si tu y crées des sous-dossiers), chaque carte affiche par défaut la **première image** de son filtre. Pour en choisir une autre :
 
 1. Avec `npm run dev`, ouvre la page sur localhost:3000 (outils affichés : « Show tools »).
-2. Clique sur **« Choose image »** en haut à gauche d'une carte : les vignettes des images de ce filtre apparaissent (pour « All » : toutes les images de la catégorie).
+2. Clique sur **« Choose image »** en haut à gauche d'une carte : les vignettes des images de ce filtre apparaissent (pour « Key Arts » : les images du dossier `all/`).
 3. Clique sur l'image voulue : la carte change. **« First image »** revient à la première image.
 
 Le cadrage de l'image sur la carte se règle avec « Adjust framing ». Les choix sont enregistrés dans `public/artworks/concept-art/cards.json` (modifiable à la main : `{ "environments": "concept-art/environments/02-corridor-windows.webp" }`). Si l'image choisie est supprimée, la carte reprend la première image.
@@ -126,7 +126,7 @@ Le cadrage de l'image sur la carte se règle avec « Adjust framing ». Les choi
 
 ## Voir les images en grand
 
-Sur les pages Environments, Character Design, All, Illustration, Projects et les photos d'About, **un clic sur une image l'ouvre en grand** dans une visionneuse plein écran : flèches ← → (à l'écran ou au clavier) pour passer à la suivante, glissement du doigt sur mobile, **Échap** ou **×** pour fermer. L'image entière est affichée (jamais recadrée), avec son titre en légende. Rien à régler : ça fonctionne aussi sur le site publié.
+Sur les pages Environments, Character Design, Key Arts, Illustration, Projects et les photos d'About, **un clic sur une image l'ouvre en grand** dans une visionneuse plein écran : flèches ← → (à l'écran ou au clavier) pour passer à la suivante, glissement du doigt sur mobile, **Échap** ou **×** pour fermer. L'image entière est affichée (jamais recadrée), avec son titre en légende. Rien à régler : ça fonctionne aussi sur le site publié.
 
 ---
 
@@ -135,12 +135,12 @@ Sur les pages Environments, Character Design, All, Illustration, Projects et les
 Avec `npm run dev`, sur localhost:3000 (outils affichés) :
 
 - **Ordre des images** : clique sur **« Reorder images »** (accueil, page d'un filtre, Illustration, About). Un panneau affiche les images en vignettes : glisse-les avec la poignée **≡** (souris ou doigt), ou utilise les flèches **↑ ↓** au clavier, puis **« Save »**.
-- **Ordre des cartes** (Character Design, Environments…) : clique sur **« Reorder cards »** sur la page Concept Art ou Illustration. « All » reste toujours en premier.
+- **Ordre des cartes** (Character Design, Environments…) : clique sur **« Reorder cards »** sur la page Concept Art ou Illustration. « Key Arts » reste toujours en premier.
 
 Ce que fait « Save » : il **renumérote les noms** dans le nouvel ordre (`01-…`, `02-…`). Les fichiers (ou les dossiers, pour les cartes) sont seulement **renommés** : rien n'est effacé ni écrasé, les titres et cadrages de `infos.json` suivent les images, et les **adresses des pages ne changent pas**. « Undo changes » annule tes déplacements avant d'enregistrer, « Cancel » (ou Échap) ferme sans rien changer.
 
 À savoir :
-- Sur la page **« All »**, les images apparaissent d'abord dans l'ordre des cartes, puis celles du dossier `all/`. Le panneau y règle l'ordre des images du dossier `all/` ; l'ordre des autres se règle sur la page de leur filtre.
+- Sur la page **« Key Arts »**, le panneau règle l'ordre des images du dossier `all/`.
 - Sur **About**, la première image sert de portrait (sauf si un fichier s'appelle `portrait`, ou `01-portrait`).
 - Si un fichier est ouvert dans un autre logiciel (Photoshop…), le renommage peut échouer : ferme-le et réessaie. Rien n'est modifié en cas d'échec.
 

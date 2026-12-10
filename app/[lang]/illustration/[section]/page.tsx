@@ -9,7 +9,7 @@ import LetsTalk from "../../../components/LetsTalk";
 import { container } from "../../../components/styles";
 import { pageMetadata } from "../../../lib/metadata";
 
-// Une sous-page par carte : /illustration/all + une par sous-dossier de public/artworks/illustration/.
+// Une sous-page par carte : /illustration/key-arts (dossier all) + une par sous-dossier de public/artworks/illustration/.
 export function generateStaticParams() {
   return gallerySectionSlugs("illustration").map((section) => ({ section }));
 }

@@ -257,7 +257,7 @@ export default function DevDropZone({
               disabled={busy}
               className={`rounded-full border border-neutral-700 bg-neutral-950 px-3 py-2 text-xs text-neutral-100 ${focusRing}`}
             >
-              <option value="all">All</option>
+              <option value="all">Key Arts</option>
               {allFilters.map((filter) => (
                 <option key={filter.slug} value={filter.slug}>
                   {filter.label}
@@ -400,7 +400,7 @@ export default function DevDropZone({
         >
           <p className={`${label} text-neutral-300`}>Drop images here</p>
           <p className="text-xs text-neutral-500">
-            jpg, png, webp, avif · max 25 MB · {hasFilters ? `saved to "${destination === "all" ? "All" : destinationLabel}"` : `saved to ${category}`}
+            jpg, png, webp, avif · max 25 MB · {hasFilters ? `saved to "${destination === "all" ? "Key Arts" : destinationLabel}"` : `saved to ${category}`}
           </p>
           <button type="button" onClick={() => inputRef.current?.click()} className={buttonClass}>
             Browse files

@@ -8,7 +8,7 @@
 // - public/artworks/concept-art/ = page Concept Art ; public/artworks/illustration/ = page Illustration.
 // - Chaque sous-dossier devient un filtre (une carte) : "01-character-design" -> "Character Design".
 //   Le préfixe numérique fixe l'ordre et n'est pas affiché.
-// - "All" montre tout. Le sous-dossier "all" et les images posées à la racine n'apparaissent que dans "All".
+// - "Key Arts" (/<catégorie>/key-arts) montre seulement le sous-dossier "all" et les images posées à la racine.
 // - Titre déduit du nom de fichier : "01-dragon-knight.webp" -> "Dragon Knight".
 // - Un nom qui commence par "_" ou "." est ignoré (pour masquer une image ou un dossier).
 // - infos.json (facultatif) remplace titre, année, description ou texte alternatif, par nom de fichier.
@@ -18,7 +18,7 @@ import "server-only";
 import fs from "node:fs";
 import path from "node:path";
 import { imageSize } from "image-size";
-import { humanize, IMAGE_EXTENSIONS, isHidden, slugify } from "./artwork-names";
+import { humanize, IMAGE_EXTENSIONS, isHidden, isReservedFilterSlug, slugify } from "./artwork-names";
 import { sanitizeHeroSettings, type HeroSettings } from "./hero-settings";
 
 // ───────────── RÉGLAGE ─────────────
@@ -65,8 +65,10 @@ export type Gallery = {
   slug: GalleryCategory;
   label: string;
   folder: string;
-  /** Toutes les images de la catégorie (filtre "All"). */
+  /** Toutes les images de la catégorie (page Illustration sans filtres). */
   all: Artwork[];
+  /** Images sans filtre : racine de la catégorie + dossier "all" (carte "Key Arts"). */
+  unfiltered: Artwork[];
   /** Filtres créés à partir des sous-dossiers (sans "All"). */
   filters: GalleryFilter[];
   /** Images du seul sous-dossier "all" (pour le réglage de l'ordre en mode édition local). */
@@ -225,7 +227,7 @@ export function getGallery(category: GalleryCategory): Gallery {
   const filters: GalleryFilter[] = readDir(path.join(ROOT, category))
     .filter((entry) => entry.isDirectory() && !isHidden(entry.name))
     .map((entry) => entry.name)
-    .filter((name) => slugify(name) !== "all" && slugify(name) !== "")
+    .filter((name) => !isReservedFilterSlug(slugify(name)))
     .sort(collator.compare)
     .map((name) => {
       const filterLabel = humanize(name);
@@ -241,8 +243,9 @@ export function getGallery(category: GalleryCategory): Gallery {
     slug: category,
     label,
     folder: toFolder([category]),
-    // "All" : les images de chaque filtre (dans l'ordre des filtres), puis celles sans filtre.
+    // Tout : les images de chaque filtre (dans l'ordre des filtres), puis celles sans filtre.
     all: [...filters.flatMap((filter) => filter.artworks), ...unfiltered],
+    unfiltered,
     filters,
     allFolder,
   };

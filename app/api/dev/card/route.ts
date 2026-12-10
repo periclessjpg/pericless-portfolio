@@ -42,7 +42,7 @@ export async function POST(request: Request) {
   const card = String(body.card ?? "");
   const filter = gallery.filters.find((f) => f.slug === card);
   if (card !== "all" && !filter) return errorResponse("Unknown card");
-  const candidates = card === "all" ? gallery.all : filter!.artworks;
+  const candidates = card === "all" ? gallery.unfiltered : filter!.artworks;
 
   const image = body.image === null || body.image === "" ? null : String(body.image ?? "");
   if (image !== null && !candidates.some((artwork) => artwork.id === image)) {

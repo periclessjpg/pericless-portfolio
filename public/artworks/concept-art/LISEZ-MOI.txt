@@ -1,8 +1,8 @@
 PAGE CONCEPT ART
 Chaque sous-dossier de ce dossier devient automatiquement une carte (un filtre) sur la page Concept Art.
 - Pour créer un nouveau filtre : crée un nouveau sous-dossier (ex. 03-props). Le préfixe 03- fixe l'ordre des cartes et n'est pas affiché.
-- La carte All est toujours la première et montre toutes les images.
-- Les images posées directement ici (hors sous-dossier) apparaissent seulement dans All.
+- La carte Key Arts est toujours la première et montre seulement les images du dossier all/.
+- Les images posées directement ici (hors sous-dossier) apparaissent aussi dans Key Arts.
 
 FORMATS ACCEPTÉS : .jpg .jpeg .png .webp .avif
 TAILLE CONSEILLÉE : côté le plus long jusqu'à 3840 px (4K), WebP ou JPG en haute qualité (90 à 95), idéalement moins de 3 Mo.

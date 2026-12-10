@@ -53,20 +53,75 @@ function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
+// Apparition du texte de gauche à l'arrivée sur le site (métier puis nom).
+const TITLE_DELAY = 0.8;
+const NAME_DELAY = 1.8;
+const REVEAL_DURATION = 1.8;
+const WORD_STAGGER = 0.25;
+
 /**
- * Texte en haut à gauche (« Concept Artist & Illustrator ») : le métier qui ne
- * correspond pas à la page est grisé, en fondu.
+ * Métier en haut à gauche (« Concept Artist & Illustrator »), coupé au signe « & » :
+ * « Concept Artist » mène à Concept Art, « Illustrator » à Illustration.
+ * Le métier qui ne correspond pas à la page est grisé, en fondu :
  * - pages Concept Art : « & Illustrator » grisé ;
  * - pages Illustration : « Concept Artist & » grisé.
- * Le texte est coupé au signe « & » (s'il n'y en a pas, rien n'est grisé).
+ * Sans « & » dans le texte : simple texte, sans lien.
  */
-function titleWordClass(title: string, index: number, path: string) {
+function NavTitle({ title, path, locale }: { title: string; path: string; locale: ReturnType<typeof useLocale> }) {
   const fade = "transition-colors duration-700 ease-out";
-  const amp = title.split(/\s+/).filter(Boolean).indexOf("&");
-  if (amp === -1) return fade;
-  const dimmed =
-    (isActive(path, "/concept-art") && index >= amp) || (isActive(path, "/illustration") && index <= amp);
-  return dimmed ? `${fade} text-neutral-500` : fade;
+  const words = title.split(/\s+/).filter(Boolean);
+  const amp = words.indexOf("&");
+
+  if (amp === -1) {
+    return (
+      <BlurText as="span" delay={TITLE_DELAY} duration={REVEAL_DURATION} stagger={WORD_STAGGER} className="block">
+        {title}
+      </BlurText>
+    );
+  }
+
+  const onConceptArt = isActive(path, "/concept-art");
+  const onIllustration = isActive(path, "/illustration");
+  // Trois morceaux, chacun apparaît au même moment que s'il faisait partie d'un seul texte.
+  const parts = [
+    { text: words.slice(0, amp).join(" "), start: 0, href: "/concept-art", dimmed: onIllustration },
+    { text: "&", start: amp, href: null, dimmed: onConceptArt || onIllustration },
+    { text: words.slice(amp + 1).join(" "), start: amp + 1, href: "/illustration", dimmed: onConceptArt },
+  ].filter((part) => part.text);
+
+  return (
+    // En mode édition local, un clic avec « Edit texts » activé modifie tout le métier (nav.title).
+    <span className="block" {...editable("nav.title")}>
+      {parts.map((part, index) => {
+        const text = (
+          <BlurText
+            as="span"
+            delay={TITLE_DELAY + part.start * WORD_STAGGER}
+            duration={REVEAL_DURATION}
+            stagger={WORD_STAGGER}
+          >
+            {part.text}
+          </BlurText>
+        );
+        const color = `${fade} ${part.dimmed ? "text-neutral-500" : "text-neutral-100"}`;
+        return (
+          <span key={index}>
+            {part.href ? (
+              <Link
+                href={localizeHref(part.href, locale)}
+                className={`${color} hover:text-white underline-offset-4 decoration-neutral-500 hover:underline ${focusRing}`}
+              >
+                {text}
+              </Link>
+            ) : (
+              <span className={color}>{text}</span>
+            )}
+            {index < parts.length - 1 && " "}
+          </span>
+        );
+      })}
+    </span>
+  );
 }
 
 type NavbarProps = {
@@ -157,45 +212,37 @@ export default function Navbar({ portfolio = null }: NavbarProps) {
         }`}
       >
         <div className={`${container} flex items-start justify-between gap-4 py-3 sm:gap-6 sm:py-5 md:py-6`}>
-          {/* En haut à gauche : métier puis nom, sur deux lignes (ramène à l'accueil) */}
-          <Link
-            href={localizeHref("/", locale)}
-            // min-w-0 : sur petit écran, le texte passe à la ligne au lieu de pousser le menu hors de l'écran.
-            // Téléphone (max-sm) : métier en plus petit, pour une barre plus compacte.
-            className={`${labelStyle} flex min-w-0 flex-col gap-0.5 break-words text-neutral-100 max-sm:text-[length:calc(0.6rem*var(--type-ui-scale,1))] sm:gap-1 ${focusRing}`}
+          {/* En haut à gauche, sur deux lignes : métier (liens vers Concept Art et Illustration),
+              puis nom (ramène à l'accueil).
+              min-w-0 : sur petit écran, le texte passe à la ligne au lieu de pousser le menu hors de l'écran.
+              Téléphone (max-sm) : métier en plus petit, pour une barre plus compacte. */}
+          <div
+            className={`${labelStyle} flex min-w-0 flex-col items-start gap-0.5 break-words text-neutral-100 max-sm:text-[length:calc(0.6rem*var(--type-ui-scale,1))] sm:gap-1`}
           >
             {/* À l'arrivée sur le site : métier puis nom apparaissent l'un après l'autre
                 (fondu mot par mot avec léger grain, petit glissement vers le haut). Une seule fois :
                 la barre du haut n'est pas rechargée quand on change de page. */}
-            <Reveal delay={0.8} distance={10} duration={1.8}>
-              <BlurText
-                as="span"
-                delay={0.8}
-                duration={1.8}
-                stagger={0.25}
-                textKey="nav.title"
-                className="block"
-                wordClassName={(index) => titleWordClass(t["nav.title"], index, path)}
-              >
-                {t["nav.title"]}
-              </BlurText>
+            <Reveal delay={TITLE_DELAY} distance={10} duration={REVEAL_DURATION}>
+              <NavTitle title={t["nav.title"]} path={path} locale={locale} />
             </Reveal>
             {/* Nom en grand ; encore plus grand sur l'accueil */}
-            <Reveal delay={1.8} distance={10} duration={1.8}>
-              <BlurText
-                as="span"
-                delay={1.8}
-                duration={1.8}
-                stagger={0.25}
-                textKey="nav.name"
-                className={`block leading-tight ${
-                  path === "/" ? "text-base sm:text-3xl md:text-4xl" : "text-sm sm:text-2xl md:text-3xl"
-                }`}
-              >
-                {t["nav.name"]}
-              </BlurText>
+            <Reveal delay={NAME_DELAY} distance={10} duration={REVEAL_DURATION}>
+              <Link href={localizeHref("/", locale)} className={`block ${focusRing}`}>
+                <BlurText
+                  as="span"
+                  delay={NAME_DELAY}
+                  duration={REVEAL_DURATION}
+                  stagger={WORD_STAGGER}
+                  textKey="nav.name"
+                  className={`block leading-tight ${
+                    path === "/" ? "text-base sm:text-3xl md:text-4xl" : "text-sm sm:text-2xl md:text-3xl"
+                  }`}
+                >
+                  {t["nav.name"]}
+                </BlurText>
+              </Link>
             </Reveal>
-          </Link>
+          </div>
 
           {/* shrink-0 : FR et Menu ne sont jamais écrasés ni poussés hors de l'écran */}
           <div className="flex shrink-0 items-baseline gap-4 sm:gap-5 md:gap-8">

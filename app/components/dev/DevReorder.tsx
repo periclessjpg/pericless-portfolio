@@ -178,7 +178,7 @@ export default function DevReorder({ type, category, filter = "", title, items, 
 
           <div className="flex-1 overflow-y-auto p-4">
             <p className="mb-4 text-[0.7rem] text-neutral-500">
-              Drag with ≡ (or use ↑ ↓), then Save.{type === "filters" ? " “All” always stays first." : ""}
+              Drag with ≡ (or use ↑ ↓), then Save.{type === "filters" ? " “Key Arts” always stays first." : ""}
               {note ? ` ${note}` : ""}
             </p>
             <Reorder.Group axis="y" values={list} onReorder={setList} className="flex flex-col gap-2">

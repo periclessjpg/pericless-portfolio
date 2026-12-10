@@ -32,6 +32,7 @@ export const DEFAULT_TEXTS = {
   "common.scroll": "Scroll to explore",
   "common.letsTalk": "Let's talk !",
   "common.all": "All",
+  "gallery.keyArts": "Key Arts",
   "common.skip": "Skip to content",
   "common.newTab": "(opens in a new tab)",
   // Libellés invisibles, lus par les lecteurs d'écran

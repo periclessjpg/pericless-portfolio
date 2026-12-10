@@ -22,7 +22,11 @@
   "parallax": 0,
   "travel": 80,
   "travelDuration": 30,
-  "slides": [],
+  "slides": [
+    "10-warrior.webp",
+    "11-athena.webp",
+    "13-nevra.webp"
+  ],
   "slideDuration": 8,
   "mobile": {
     "height": 50

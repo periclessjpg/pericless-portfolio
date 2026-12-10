@@ -8,6 +8,13 @@ const nextConfig: NextConfig = {
     // Toute image sans réglage précis est servie en qualité 90.
     qualities: [90],
   },
+  // Ancienne adresse de la carte "All", devenue "Key Arts".
+  async redirects() {
+    return [
+      { source: "/concept-art/all", destination: "/concept-art/key-arts", permanent: true },
+      { source: "/fr/concept-art/all", destination: "/fr/concept-art/key-arts", permanent: true },
+    ];
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {

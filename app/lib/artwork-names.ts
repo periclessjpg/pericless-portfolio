@@ -27,6 +27,17 @@ export function slugify(name: string) {
     .replace(/^-+|-+$/g, "");
 }
 
+/**
+ * Carte "Key Arts" : les images du dossier "all" (et celles posées à la racine de la catégorie),
+ * affichées à l'adresse /<catégorie>/key-arts. Le dossier garde son nom "all".
+ */
+export const KEY_ARTS_SLUG = "key-arts";
+
+/** Sous-dossiers qui ne deviennent pas des filtres : "all" (Key Arts) et un nom qui prendrait l'adresse de Key Arts. */
+export function isReservedFilterSlug(slug: string) {
+  return slug === "" || slug === "all" || slug === KEY_ARTS_SLUG;
+}
+
 /** Un nom qui commence par "_" ou "." est ignoré (image ou dossier masqué). */
 export function isHidden(name: string) {
   return name.startsWith("_") || name.startsWith(".");

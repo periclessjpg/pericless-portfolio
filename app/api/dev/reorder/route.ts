@@ -26,7 +26,7 @@ export async function POST(request: Request) {
 
   const fs = await import("node:fs");
   const path = await import("node:path");
-  const { IMAGE_EXTENSIONS, isHidden, slugify } = await import("../../../lib/artwork-names");
+  const { IMAGE_EXTENSIONS, isHidden, isReservedFilterSlug, slugify } = await import("../../../lib/artwork-names");
   const { readInfosFile, writeInfosFile } = await import("../../../lib/dev-images");
 
   // 2. Requête locale uniquement.
@@ -138,7 +138,7 @@ export async function POST(request: Request) {
       .readdirSync(dir, { withFileTypes: true })
       .filter((entry) => entry.isDirectory() && !isHidden(entry.name))
       .map((entry) => entry.name)
-      .filter((name) => slugify(name) !== "all" && slugify(name) !== "");
+      .filter((name) => !isReservedFilterSlug(slugify(name)));
     const bySlug = new Map(folders.map((name) => [slugify(name), name]));
 
     const same =

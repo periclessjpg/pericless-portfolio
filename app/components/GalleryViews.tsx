@@ -1,4 +1,5 @@
 import { getCardChoices, getGallery, type Artwork, type GalleryCategory } from "../lib/artworks";
+import { KEY_ARTS_SLUG } from "../lib/artwork-names";
 import { localizeHref } from "../lib/i18n";
 import { getLocale, localHref } from "../lib/locale";
 import { getTexts } from "../lib/texts";
@@ -66,7 +67,7 @@ function cardImage(
 
 /**
  * Contenu d'une page de catégorie (Concept Art, Illustration) :
- * - s'il existe des sous-dossiers : une carte "All" puis une carte par sous-dossier ;
+ * - s'il existe des sous-dossiers : une carte "Key Arts" (dossier all) puis une carte par sous-dossier ;
  * - sinon : directement la liste de toutes les images ;
  * - dossier vide : "Coming soon".
  */
@@ -118,15 +119,14 @@ export async function GalleryOverview({
     title: filter.label,
     ...cardImage(category, filter.slug, filter.artworks, choices),
   }));
-  // Carte "All" : par défaut, une image qui n'est pas déjà sur une autre carte.
-  const usedByFilters = new Set(filterCards.map((card) => card.framingId).filter((id): id is string => !!id));
+  // Carte "Key Arts" : images du dossier all (et de la racine de la catégorie).
   const cards: SectionCard[] = [
     {
       key: "all",
-      href: localizeHref(`/${category}/all`, locale),
-      title: t["common.all"],
-      titleKey: "common.all",
-      ...cardImage(category, "all", gallery.all, choices, usedByFilters),
+      href: localizeHref(`/${category}/${KEY_ARTS_SLUG}`, locale),
+      title: t["gallery.keyArts"],
+      titleKey: "gallery.keyArts",
+      ...cardImage(category, "all", gallery.unfiltered, choices),
     },
     ...filterCards,
   ];
@@ -155,14 +155,14 @@ export async function GalleryOverview({
   );
 }
 
-/** Adresses des sous-pages d'une catégorie : "all" + un par sous-dossier. */
+/** Adresses des sous-pages d'une catégorie : "key-arts" + un par sous-dossier. */
 export function gallerySectionSlugs(category: GalleryCategory) {
-  return ["all", ...getGallery(category).filters.map((filter) => filter.slug)];
+  return [KEY_ARTS_SLUG, ...getGallery(category).filters.map((filter) => filter.slug)];
 }
 
 /** Titre d'une sous-page, ou undefined si elle n'existe pas. */
 export async function gallerySectionTitle(category: GalleryCategory, slug: string) {
-  if (slug === "all") return (await getTexts())["common.all"];
+  if (slug === KEY_ARTS_SLUG) return (await getTexts())["gallery.keyArts"];
   return getGallery(category).filters.find((filter) => filter.slug === slug)?.label;
 }
 
@@ -174,10 +174,10 @@ export async function gallerySectionTitle(category: GalleryCategory, slug: strin
 export async function GallerySection({ category, slug }: { category: GalleryCategory; slug: string }) {
   const gallery = getGallery(category);
   const filter = gallery.filters.find((f) => f.slug === slug);
-  if (slug !== "all" && !filter) return null;
+  if (slug !== KEY_ARTS_SLUG && !filter) return null;
 
-  const title = filter ? filter.label : (await getTexts())["common.all"];
-  const artworks = filter ? filter.artworks : gallery.all;
+  const title = filter ? filter.label : (await getTexts())["gallery.keyArts"];
+  const artworks = filter ? filter.artworks : gallery.unfiltered;
   const folder = filter ? filter.folder : `${gallery.folder}all/`;
 
   return (
@@ -185,7 +185,7 @@ export async function GallerySection({ category, slug }: { category: GalleryCate
       <div className="mb-12 md:mb-16">
         <BackButton fallbackHref={await localHref(`/${category}`)} />
       </div>
-      <PageHeader label={gallery.label} title={title} keys={filter ? {} : { title: "common.all" }} />
+      <PageHeader label={gallery.label} title={title} keys={filter ? {} : { title: "gallery.keyArts" }} />
       {artworks.length > 0 ? (
         <ProjectBannerList items={artworks.map(toBanner)} preloadFirst />
       ) : (
@@ -205,11 +205,6 @@ export async function GallerySection({ category, slug }: { category: GalleryCate
         filter={filter ? filter.slug : "all"}
         title={title}
         items={toReorderItems(filter ? filter.artworks : gallery.allFolder)}
-        note={
-          filter
-            ? undefined
-            : "Here you reorder the images of the “all” folder. Images of each filter are reordered on their own page; “All” shows them in card order."
-        }
       />
     </>
   );

@@ -11,7 +11,7 @@ import {
 } from "../../../lib/dev-guard";
 
 const README = (label: string, category: string) => `FILTRE "${label.toUpperCase()}"
-Glisse ici les images de ce filtre. Elles apparaissent dans la carte "${label}" de la page ${category === "illustration" ? "Illustration" : "Concept Art"}, et aussi dans "All".
+Glisse ici les images de ce filtre. Elles apparaissent dans la carte "${label}" de la page ${category === "illustration" ? "Illustration" : "Concept Art"}.
 
 FORMATS ACCEPTÉS : .jpg .jpeg .png .webp .avif
 TAILLE CONSEILLÉE : côté le plus long jusqu'à 3840 px (4K), WebP ou JPG en haute qualité (90 à 95), idéalement moins de 3 Mo.
@@ -29,7 +29,7 @@ export async function POST(request: Request) {
 
   const fs = await import("node:fs");
   const path = await import("node:path");
-  const { humanize, slugify } = await import("../../../lib/artwork-names");
+  const { humanize, isReservedFilterSlug, slugify } = await import("../../../lib/artwork-names");
 
   // 2. Requête locale uniquement.
   const forbidden = checkLocalRequest(request);
@@ -48,7 +48,7 @@ export async function POST(request: Request) {
 
   const slug = slugify(String(body.name ?? "")).slice(0, 40).replace(/-+$/, "");
   if (!slug) return errorResponse("Please enter a name (letters or numbers)");
-  if (slug === "all") return errorResponse('"All" already exists');
+  if (isReservedFilterSlug(slug)) return errorResponse('"Key Arts" already exists');
 
   const exists = fs
     .readdirSync(category.dir, { withFileTypes: true })
