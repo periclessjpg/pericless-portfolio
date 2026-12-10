@@ -26,3 +26,11 @@ export const titleReveal = {
   /** Écart par défaut entre deux mots (en secondes). */
   stagger: 0.06,
 };
+
+/** Fine ligne qui se dessine de gauche à droite (composant DrawLine, sous "Selected Works"). */
+export const lineDraw = {
+  /** Durée du tracé (en secondes). */
+  duration: 0.8,
+  /** Délai avant le tracé (en secondes), pour suivre l'apparition du titre. */
+  delay: 0.2,
+};

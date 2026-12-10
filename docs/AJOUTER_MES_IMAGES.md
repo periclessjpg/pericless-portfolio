@@ -235,7 +235,7 @@ Le hero est **entièrement réglable** : image, taille, transparence, filtres, v
 | `blur` | flou, en pixels | 0 à 20 (0) |
 | `grayscale` | noir et blanc | 0 à 100 (0) |
 | `saturation` / `brightness` / `contrast` | couleurs, luminosité, contraste | 0 à 200 (100) |
-| `overlayColor` | couleur du voile | `#rrggbb` (`#0a0a0a`) |
+| `overlayColor` | couleur du voile | `#rrggbb` (`#000000`) |
 | `overlayOpacity` | intensité du voile | 0 à 100 (30) |
 | `gradient` | direction du dégradé | `bottom`, `left`, `bottom-left`, `none` (`bottom-left`) |
 | `gradientStrength` | force du dégradé | 0 à 100 (100) |

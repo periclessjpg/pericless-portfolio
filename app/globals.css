@@ -48,6 +48,11 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* Fond du site en noir pur : neutral-950 (fonds, voiles, dégradés) vaut #000 au lieu de #0a0a0a. */
+@theme {
+  --color-neutral-950: #000;
+}
+
 /* Texte courant : rôle "Body text" du panneau Typography (Geist par défaut). */
 body {
   font-family: var(--type-body-family, var(--font-geist-sans)), system-ui, sans-serif;
@@ -91,7 +96,7 @@ body {
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
+  --background: oklch(0 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
   --card-foreground: oklch(0.985 0 0);

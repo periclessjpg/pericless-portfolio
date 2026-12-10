@@ -35,8 +35,8 @@ export const AMBIENT = {
   resetDelay: 700,
 };
 
-/** Fond d'origine du site (neutral-950). */
-const BASE = "#0a0a0a";
+/** Fond d'origine du site (neutral-950 = noir pur). */
+const BASE = "#000";
 
 /** Fonds déjà préparés (adresse "data:" d'une petite image floue), par adresse d'image. */
 const cache = new Map<string, string | null>();
@@ -264,7 +264,7 @@ export default function AmbientBackground() {
       <div
         className="absolute inset-0"
         style={{
-          backgroundImage: `radial-gradient(ellipse 75% 65% at 50% 45%, transparent 0%, rgba(10,10,10,0.55) 60%, ${BASE} 100%), linear-gradient(to bottom, ${BASE} 0%, transparent 18%, transparent 80%, ${BASE} 100%)`,
+          backgroundImage: `radial-gradient(ellipse 75% 65% at 50% 45%, transparent 0%, rgba(0,0,0,0.55) 60%, ${BASE} 100%), linear-gradient(to bottom, ${BASE} 0%, transparent 18%, transparent 80%, ${BASE} 100%)`,
         }}
       />
 

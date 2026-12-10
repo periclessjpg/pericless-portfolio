@@ -9,7 +9,7 @@ import BlurText from "./BlurText";
 import { easeOut } from "./motion/easing";
 import Reveal from "./motion/Reveal";
 import ScrollIndicator from "./ScrollIndicator";
-import { container } from "./styles";
+import { blackFade, container } from "./styles";
 
 type Props = {
   /** Réglages (public/artworks/hero/settings.json, valeurs vérifiées). */
@@ -48,6 +48,9 @@ export type HeroSlide = {
 
 /** Durée du fondu enchaîné entre deux images du diaporama, en millisecondes. */
 const SLIDE_FADE = 1600;
+
+/** Hauteur du fondu vers le noir en bas du hero (part de la hauteur du hero ; classe Tailwind écrite en entier). */
+const BOTTOM_FADE_HEIGHT = "h-[45%]";
 
 /**
  * Diaporama du hero, comme le menu de GTA V : chaque image reste quelques secondes en
@@ -253,6 +256,12 @@ export default function HeroView({
       {/* Voile coloré puis dégradé, pour régler la lisibilité du texte */}
       <div aria-hidden="true" className="absolute inset-0" style={{ background: "var(--hero-overlay)" }} />
       <div aria-hidden="true" className="absolute inset-0" style={{ backgroundImage: "var(--hero-gradient)" }} />
+      {/* Fondu vers le noir en bas : se poursuit dans la bande "Selected Works", puis sur la première image */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-x-0 bottom-0 ${BOTTOM_FADE_HEIGHT}`}
+        style={{ backgroundImage: blackFade("to bottom") }}
+      />
 
       {/* Mode édition local : outils de l'image affichée (au-dessus du voile, pour rester cliquables) */}
       {slideshow ? slides[current.index]?.tools : imageTools}

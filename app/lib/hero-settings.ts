@@ -103,7 +103,7 @@ export const HERO_DEFAULTS: HeroSettings = {
   saturation: 100,
   brightness: 100,
   contrast: 100,
-  overlayColor: "#0a0a0a",
+  overlayColor: "#000000",
   overlayOpacity: 30,
   gradient: "bottom-left",
   gradientStrength: 100,

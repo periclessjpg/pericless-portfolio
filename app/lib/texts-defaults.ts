@@ -61,6 +61,8 @@ export const DEFAULT_TEXTS = {
   "home.selectedWorks.eyebrow": "Portfolio",
   "home.selectedWorks.title": "Selected Works",
   "home.selectedWorks.viewAll": "View all projects",
+  "home.selectedWorks.allWorks": "All works",
+  "home.selectedWorks.index": "Categories",
   "home.vision.title": "Vision",
   "home.vision.text": site.vision,
   "home.vision.link": "More about me",
@@ -250,6 +252,8 @@ export const DEFAULT_TEXTS_FR: Partial<Texts> = {
   "home.selectedWorks.eyebrow": "Portfolio",
   "home.selectedWorks.title": "Travaux choisis",
   "home.selectedWorks.viewAll": "Voir tous les projets",
+  "home.selectedWorks.allWorks": "Toutes les œuvres",
+  "home.selectedWorks.index": "Catégories",
   "home.vision.title": "Vision",
   "home.vision.link": "En savoir plus sur moi",
 

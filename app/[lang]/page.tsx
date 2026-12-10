@@ -6,7 +6,8 @@ import { DevDropZoneSlot, DevFramingSlot, DevHeroPanelSlot, DevReorderSlot } fro
 import FullscreenProjects from "../components/FullscreenProjects";
 import HeroView from "../components/HeroView";
 import PersonJsonLd from "../components/PersonJsonLd";
-import { container, eyebrow, focusRing, titleMedium } from "../components/styles";
+import SectionIntro from "../components/SectionIntro";
+import { container, focusRing, titleMedium } from "../components/styles";
 import { folders, getHero, getHomeArtworks } from "../lib/artworks";
 import { localHref } from "../lib/locale";
 import { getTexts } from "../lib/texts";
@@ -78,38 +79,10 @@ export default async function Home() {
         }
       />
 
-      {/* SELECTED WORKS : images du dossier public/artworks/home/, en plein écran */}
-      <section
-        id="selected-works"
-        aria-labelledby="selected-works-title"
-        className="scroll-mt-24 pt-24 md:pt-32"
-      >
-        <div className={`${container} mb-12 flex flex-wrap items-end justify-between gap-6 md:mb-16`}>
-          <div>
-            <Reveal>
-              <p className={eyebrow} {...editable("home.selectedWorks.eyebrow")}>
-                {shown(t["home.selectedWorks.eyebrow"])}
-              </p>
-            </Reveal>
-            <BlurText
-              as="h2"
-              id="selected-works-title"
-              textKey="home.selectedWorks.title"
-              className={`${titleMedium} mt-4 text-neutral-100`}
-            >
-              {t["home.selectedWorks.title"]}
-            </BlurText>
-          </div>
-          <Reveal delay={0.2}>
-            <Link
-              href={await localHref("/projects")}
-              className={`text-sm text-neutral-400 underline decoration-neutral-700 underline-offset-8 transition-colors duration-300 hover:text-neutral-100 hover:decoration-neutral-100 ${focusRing}`}
-              {...editable("home.selectedWorks.viewAll")}
-            >
-              {shown(t["home.selectedWorks.viewAll"])}
-            </Link>
-          </Reveal>
-        </div>
+      {/* SELECTED WORKS : bande de transition (titre, index des catégories, fondu),
+          puis images du dossier public/artworks/home/, en plein écran */}
+      <section id="selected-works" aria-labelledby="selected-works-title" className="scroll-mt-24">
+        <SectionIntro titleId="selected-works-title" />
         {featured.length > 0 ? (
           <FullscreenProjects artworks={featured} />
         ) : (

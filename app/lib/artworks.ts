@@ -82,6 +82,9 @@ const CATEGORY_LABELS: Record<GalleryCategory, string> = {
   illustration: "Illustration",
 };
 
+/** Catégories de la galerie, dans l'ordre du menu (Concept Art, puis Illustration). */
+export const GALLERY_CATEGORIES = Object.keys(CATEGORY_LABELS) as GalleryCategory[];
+
 // ───────────── Outils ─────────────
 
 /** Dossier racine des images (rien n'est lu en dehors). */

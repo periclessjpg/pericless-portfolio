@@ -31,5 +31,19 @@ export const titleLarge =
 export const titleMedium =
   "[font-family:var(--type-heading-family,var(--font-geist-sans))] [font-weight:var(--type-heading-weight,600)] [text-transform:var(--type-heading-transform,uppercase)] [letter-spacing:var(--type-heading-tracking,0.2em)] text-[length:calc(1rem*var(--type-heading-scale,1))] sm:text-[length:calc(1.125rem*var(--type-heading-scale,1))] md:text-[length:calc(1.25rem*var(--type-heading-scale,1))] leading-snug";
 
+/**
+ * Fondu vers le noir du fond du site (neutral-950 = noir pur #000), sur une courbe douce :
+ * beaucoup de paliers, pour qu'aucune « marche » ne soit visible.
+ * - "to bottom" : transparent en haut, noir en bas (bas du hero) ;
+ * - "to top" : noir en haut, transparent en bas (haut de la première image).
+ */
+export function blackFade(direction: "to bottom" | "to top") {
+  const stops = FADE_CURVE.map((alpha, i) => `rgb(0 0 0 / ${alpha}) ${Math.round((i / (FADE_CURVE.length - 1)) * 100)}%`);
+  return `linear-gradient(${direction}, ${stops.join(", ")})`;
+}
+
+/** Courbe douce commune aux fondus (opacité de 0 à 1, en 16 paliers). */
+const FADE_CURVE = [0, 0.013, 0.049, 0.104, 0.175, 0.259, 0.352, 0.45, 0.55, 0.648, 0.741, 0.825, 0.896, 0.951, 0.987, 1];
+
 /** Petit texte en capitales espacées (sur-titres, catégories). */
 export const eyebrow = "text-xs uppercase tracking-[0.3em] text-neutral-500";
